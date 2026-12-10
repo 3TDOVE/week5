@@ -1,0 +1,28 @@
+// generated from rosidl_adapter/resource/msg.idl.em
+// with input from armor_msgs/msg/Armor.msg
+// generated code does not contain a copyright notice
+
+#include "geometry_msgs/msg/Point32.idl"
+
+module armor_msgs {
+  module msg {
+    typedef geometry_msgs::msg::Point32 geometry_msgs__msg__Point32;
+    typedef geometry_msgs__msg__Point32 geometry_msgs__msg__Point32__4[4];
+    module Armor_Constants {
+      const uint8 RED = 0;
+      const uint8 BLUE = 1;
+    };
+    @verbatim (language="comment", text=
+      "单个装甲板实例（对应课程第 6.2 节参考设计）")
+    struct Armor {
+      @verbatim (language="comment", text=
+        "目标颜色：RED 或 BLUE")
+      uint8 color;
+
+      @verbatim (language="comment", text=
+        "四点定长有序（0~3）；原图像素浮点坐标；z 填 0" "\n"
+        "顺序语义：0=左灯条上端 1=右灯条上端 2=右灯条下端 3=左灯条下端")
+      geometry_msgs__msg__Point32__4 corners;
+    };
+  };
+};

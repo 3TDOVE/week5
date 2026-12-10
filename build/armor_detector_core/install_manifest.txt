@@ -1,0 +1,3 @@
+/home/dove/armor_ws/install/armor_detector_core/lib/libarmor_detector_core.so
+/home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/cmake/export_armor_detector_coreExport.cmake
+/home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/cmake/export_armor_detector_coreExport-noconfig.cmake

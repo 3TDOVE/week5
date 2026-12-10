@@ -1,0 +1,27 @@
+[0.011s] Invoking command in '/home/dove/armor_ws/build/armor_detect_node': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/dove/armor_ws/install/armor_msgs/lib:/home/dove/armor_ws/install/armor_detector_core/lib:/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib:/opt/MVS/lib/64:/opt/MVS/lib/32 /usr/bin/cmake --build /home/dove/armor_ws/build/armor_detect_node -- -j32 -l32
+[0.030s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.160s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.164s] -- Found rclcpp: 28.1.22 (/opt/ros/jazzy/share/rclcpp/cmake)
+[0.180s] -- Found rosidl_generator_c: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[0.185s] -- Found rosidl_generator_cpp: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[0.191s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.199s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.235s] -- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[0.236s] -- Found rmw_fastrtps_cpp: 8.4.4 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[0.277s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.321s] -- Found sensor_msgs: 5.3.8 (/opt/ros/jazzy/share/sensor_msgs/cmake)
+[0.356s] -- Found cv_bridge: 4.1.0 (/opt/ros/jazzy/share/cv_bridge/cmake)
+[0.364s] -- Found armor_detector_core: 0.1.0 (/home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/cmake)
+[0.365s] -- Found armor_msgs: 0.1.0 (/home/dove/armor_ws/install/armor_msgs/share/armor_msgs/cmake)
+[0.433s] -- Configuring done (0.4s)
+[0.443s] -- Generating done (0.0s)
+[0.445s] -- Build files have been written to: /home/dove/armor_ws/build/armor_detect_node
+[0.472s] [ 50%] [32mBuilding CXX object CMakeFiles/detect_node.dir/src/detect_node.cpp.o[0m
+[0.698s] [01m[K/home/dove/armor_ws/src/armor_detect_node/src/detect_node.cpp:17:10:[m[K [01;31m[Kfatal error: [m[Kcv_bridge/cv_bridge/cv_bridge.hpp: 没有那个文件或目录
+[0.698s]    17 | #include [01;31m[K<cv_bridge/cv_bridge/cv_bridge.hpp>[m[K   // Jazzy 版头文件路径（旧版是 cv_bridge/cv_bridge.h）
+[0.698s]       |          [01;31m[K^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[m[K
+[0.698s] compilation terminated.
+[0.702s] gmake[2]: *** [CMakeFiles/detect_node.dir/build.make:76：CMakeFiles/detect_node.dir/src/detect_node.cpp.o] 错误 1
+[0.702s] gmake[1]: *** [CMakeFiles/Makefile2:137：CMakeFiles/detect_node.dir/all] 错误 2
+[0.702s] gmake: *** [Makefile:146：all] 错误 2
+[0.704s] Invoked command in '/home/dove/armor_ws/build/armor_detect_node' returned '2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/dove/armor_ws/install/armor_msgs/lib:/home/dove/armor_ws/install/armor_detector_core/lib:/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/x86_64-linux-gnu:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib:/opt/MVS/lib/64:/opt/MVS/lib/32 /usr/bin/cmake --build /home/dove/armor_ws/build/armor_detect_node -- -j32 -l32

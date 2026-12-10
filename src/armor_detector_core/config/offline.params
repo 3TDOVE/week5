@@ -1,0 +1,54 @@
+# ==========================================
+# 离线图参数（图10，720x432）
+# 作业 7.2.2：离线图与实机曝光不同，允许独立参数文件，README 说明改动项与理由
+# 关键事实（课程第三讲下）：近处红灯条约 24px，远处蓝灯条仅约 11px、宽 2~3px
+# 格式：键 值；# 开头为注释；未知键忽略
+# ==========================================
+
+# ---- L1 颜色分割（HSV：H∈[0,180]，S,V∈[0,255]）----
+red_h1_min 0
+red_h1_max 12
+red_h2_min 168
+red_h2_max 180
+blue_h_min 95
+blue_h_max 130
+s_min 90
+v_min 90
+# 蓝色判据（实测真值）：灯条核心 B-G≈84~130（光晕仅 59~76），
+# B-G≥80 只留灯条核心、切断与光晕的桥接；数字「2」白偏紫（B-G≈48）被排除
+v_min_blue 110
+blue_b_g_min 80
+blue_b_r_min 95
+
+# ---- L2 形态学：开运算关闭 + 纵向闭运算连接断裂 + 纵向开运算（蓝）解放粘连灯条 ----
+open_kernel 1
+close_kernel 5
+vopen_kernel 5
+
+# ---- L4 灯条筛选 ----
+# 理由：远处灯条在通道差掩码里只剩 1 像素宽的亮芯，contourArea 仅约 4.5，
+#       min_area 降到 3 保召回（噪点由配对分数上限与数字证据兜底）
+min_area 3
+max_area 80000
+min_ratio 2.0
+max_ratio 15
+max_tilt 25
+
+# ---- L5 配对（实物间距/灯条长 ≈ 135/55 ≈ 2.45，落在 [0.6, 4.0] 内）----
+max_center_y_diff 1.5
+pair_dist_min 0.6
+pair_dist_max 4.0
+max_angle_diff 15
+max_pair_score 0.12
+
+# ---- L6 末级判别（两灯条之间白色数字证据，相对亮度判定）----
+# digit_s_max 放宽到 130：数字「2」白偏紫（S≈80~110），90 会误拒；假对已被配对分数挡掉
+digit_ratio_min 0.01
+digit_v_min 80
+digit_v_margin 20
+digit_s_max 130
+
+# ---- 调试 ----
+verbose 1
+# 存中间图（L2 掩码 / L3 轮廓）的目录（注意：目录要先 mkdir -p 建好）：
+debug_dir /tmp/armor_debug/

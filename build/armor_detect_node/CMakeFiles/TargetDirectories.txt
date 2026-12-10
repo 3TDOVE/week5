@@ -1,0 +1,10 @@
+/home/dove/armor_ws/build/armor_detect_node/CMakeFiles/uninstall.dir
+/home/dove/armor_ws/build/armor_detect_node/CMakeFiles/armor_detect_node_uninstall.dir
+/home/dove/armor_ws/build/armor_detect_node/CMakeFiles/detect_node.dir
+/home/dove/armor_ws/build/armor_detect_node/CMakeFiles/test.dir
+/home/dove/armor_ws/build/armor_detect_node/CMakeFiles/edit_cache.dir
+/home/dove/armor_ws/build/armor_detect_node/CMakeFiles/rebuild_cache.dir
+/home/dove/armor_ws/build/armor_detect_node/CMakeFiles/list_install_components.dir
+/home/dove/armor_ws/build/armor_detect_node/CMakeFiles/install.dir
+/home/dove/armor_ws/build/armor_detect_node/CMakeFiles/install/local.dir
+/home/dove/armor_ws/build/armor_detect_node/CMakeFiles/install/strip.dir

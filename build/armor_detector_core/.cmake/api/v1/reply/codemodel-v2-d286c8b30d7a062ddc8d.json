@@ -1,0 +1,97 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-5856ec54cf42b6521962.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.20"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4
+					]
+				}
+			],
+			"name" : "",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "armor_detector_core",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "armor_detector_core::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-armor_detector_core-a27e7936b55ba20f5485.json",
+					"name" : "armor_detector_core",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "armor_detector_core_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-armor_detector_core_uninstall-f252bd5187d546dc7bfb.json",
+					"name" : "armor_detector_core_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "offline_detect::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-offline_detect-3f597f6588596961fe80.json",
+					"name" : "offline_detect",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "pixel_probe::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-pixel_probe-479aa3c5cf98a5064618.json",
+					"name" : "pixel_probe",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-5633af697a2e70232a9c.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/dove/armor_ws/build/armor_detector_core",
+		"source" : "/home/dove/armor_ws/src/armor_detector_core"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 6
+	}
+}

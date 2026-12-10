@@ -1,0 +1,13 @@
+{
+  "package_name": "armor_msgs",
+  "output_dir": "/home/dove/armor_ws/build/armor_msgs/rosidl_generator_type_description/armor_msgs",
+  "idl_tuples": [
+    "/home/dove/armor_ws/build/armor_msgs/rosidl_adapter/armor_msgs:msg/Armor.idl",
+    "/home/dove/armor_ws/build/armor_msgs/rosidl_adapter/armor_msgs:msg/ArmorDetection.idl"
+  ],
+  "include_paths": [
+    "std_msgs:/opt/ros/jazzy/share/std_msgs",
+    "builtin_interfaces:/opt/ros/jazzy/share/builtin_interfaces",
+    "geometry_msgs:/opt/ros/jazzy/share/geometry_msgs"
+  ]
+}

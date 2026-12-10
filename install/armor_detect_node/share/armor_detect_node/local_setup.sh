@@ -1,0 +1,1 @@
+/home/dove/armor_ws/build/armor_detect_node/ament_cmake_environment_hooks/local_setup.sh

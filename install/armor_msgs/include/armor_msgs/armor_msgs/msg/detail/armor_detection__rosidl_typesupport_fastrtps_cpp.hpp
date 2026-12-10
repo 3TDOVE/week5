@@ -1,0 +1,1 @@
+/home/dove/armor_ws/build/armor_msgs/rosidl_typesupport_fastrtps_cpp/armor_msgs/msg/detail/armor_detection__rosidl_typesupport_fastrtps_cpp.hpp

@@ -1,0 +1,14 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "armor_msgs__rs",
+		"source" : "/home/dove/armor_ws/build/armor_msgs/armor_msgs__rs"
+	}
+}

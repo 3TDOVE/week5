@@ -1,0 +1,16 @@
+/home/dove/armor_ws/install/armor_detect_node/lib/armor_detect_node/detect_node
+/home/dove/armor_ws/install/armor_detect_node/share/ament_index/resource_index/package_run_dependencies/armor_detect_node
+/home/dove/armor_ws/install/armor_detect_node/share/ament_index/resource_index/parent_prefix_path/armor_detect_node
+/home/dove/armor_ws/install/armor_detect_node/share/armor_detect_node/environment/ament_prefix_path.sh
+/home/dove/armor_ws/install/armor_detect_node/share/armor_detect_node/environment/ament_prefix_path.dsv
+/home/dove/armor_ws/install/armor_detect_node/share/armor_detect_node/environment/path.sh
+/home/dove/armor_ws/install/armor_detect_node/share/armor_detect_node/environment/path.dsv
+/home/dove/armor_ws/install/armor_detect_node/share/armor_detect_node/local_setup.bash
+/home/dove/armor_ws/install/armor_detect_node/share/armor_detect_node/local_setup.sh
+/home/dove/armor_ws/install/armor_detect_node/share/armor_detect_node/local_setup.zsh
+/home/dove/armor_ws/install/armor_detect_node/share/armor_detect_node/local_setup.dsv
+/home/dove/armor_ws/install/armor_detect_node/share/armor_detect_node/package.dsv
+/home/dove/armor_ws/install/armor_detect_node/share/ament_index/resource_index/packages/armor_detect_node
+/home/dove/armor_ws/install/armor_detect_node/share/armor_detect_node/cmake/armor_detect_nodeConfig.cmake
+/home/dove/armor_ws/install/armor_detect_node/share/armor_detect_node/cmake/armor_detect_nodeConfig-version.cmake
+/home/dove/armor_ws/install/armor_detect_node/share/armor_detect_node/package.xml

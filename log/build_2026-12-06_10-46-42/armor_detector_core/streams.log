@@ -1,0 +1,37 @@
+[0.010s] Invoking command in '/home/dove/armor_ws/build/armor_detector_core': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/dove/armor_ws/build/armor_detector_core -- -j32 -l32
+[0.077s] [ 71%] Built target pixel_probe
+[0.077s] [ 71%] Built target armor_detector_core
+[0.108s] [100%] Built target offline_detect
+[0.124s] Invoked command in '/home/dove/armor_ws/build/armor_detector_core' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/dove/armor_ws/build/armor_detector_core -- -j32 -l32
+[0.135s] Invoking command in '/home/dove/armor_ws/build/armor_detector_core': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/dove/armor_ws/build/armor_detector_core
+[0.141s] -- Install configuration: ""
+[0.142s] -- Execute custom install script
+[0.142s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/environment/library_path.sh
+[0.143s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/environment/library_path.dsv
+[0.143s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/lib/armor_detector_core/offline_detect
+[0.143s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/lib/armor_detector_core/pixel_probe
+[0.144s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/include/armor_detector_core/detector.h
+[0.144s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/include/armor_detector_core/params.h
+[0.144s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/share/ament_index/resource_index/package_run_dependencies/armor_detector_core
+[0.144s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/share/ament_index/resource_index/parent_prefix_path/armor_detector_core
+[0.144s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/environment/ament_prefix_path.sh
+[0.144s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/environment/ament_prefix_path.dsv
+[0.144s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/environment/path.sh
+[0.145s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/environment/path.dsv
+[0.145s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/local_setup.bash
+[0.145s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/local_setup.sh
+[0.145s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/local_setup.zsh
+[0.145s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/local_setup.dsv
+[0.145s] -- Symlinking: /home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/package.dsv
+[0.152s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/share/ament_index/resource_index/packages/armor_detector_core
+[0.152s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/cmake/ament_cmake_export_include_directories-extras.cmake
+[0.152s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/cmake/ament_cmake_export_libraries-extras.cmake
+[0.152s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/cmake/ament_cmake_export_targets-extras.cmake
+[0.152s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/cmake/ament_cmake_export_dependencies-extras.cmake
+[0.152s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/cmake/armor_detector_coreConfig.cmake
+[0.153s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/cmake/armor_detector_coreConfig-version.cmake
+[0.153s] -- Up-to-date symlink: /home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/package.xml
+[0.153s] -- Up-to-date: /home/dove/armor_ws/install/armor_detector_core/lib/libarmor_detector_core.so
+[0.153s] -- Up-to-date: /home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/cmake/export_armor_detector_coreExport.cmake
+[0.154s] -- Up-to-date: /home/dove/armor_ws/install/armor_detector_core/share/armor_detector_core/cmake/export_armor_detector_coreExport-noconfig.cmake
+[0.155s] Invoked command in '/home/dove/armor_ws/build/armor_detector_core' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/dove/armor_ws/build/armor_detector_core

@@ -1,0 +1,1 @@
+/home/dove/armor_ws/build/armor_msgs/rosidl_generator_cpp/armor_msgs/msg/armor.hpp

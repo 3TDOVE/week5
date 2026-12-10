@@ -1,0 +1,1 @@
+/home/dove/armor_ws/build/armor_msgs/rosidl_typesupport_introspection_cpp/armor_msgs/msg/detail/armor__rosidl_typesupport_introspection_cpp.hpp

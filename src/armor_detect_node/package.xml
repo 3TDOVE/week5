@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>armor_detect_node</name>
+  <version>0.1.0</version>
+  <description>ROS2 装甲板检测节点：订阅图像(keep_last(1))，调用核心库，发布检测消息</description>
+  <maintainer email="you@example.com">Your Name</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>               <!-- ROS2 C++ 客户端库：只允许在这一层使用 -->
+  <depend>sensor_msgs</depend>          <!-- 图像消息 -->
+  <depend>cv_bridge</depend>            <!-- 消息↔图像转换：只允许在这一层使用 -->
+  <depend>armor_detector_core</depend>  <!-- 我们的核心库 -->
+  <depend>armor_msgs</depend>           <!-- 我们的检测消息 -->
+  <depend>libopencv-dev</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

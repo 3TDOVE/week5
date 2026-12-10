@@ -1,0 +1,46 @@
+# ==========================================
+# 实机参数（自己的相机：海康/迈德威视，分辨率与曝光与离线图不同）
+# 初值先用默认值跑，再按课程第 2.3 节方法实测灯条/背景分布后调整
+# ==========================================
+
+# ---- L1 颜色分割 ----
+red_h1_min 0
+red_h1_max 12
+red_h2_min 168
+red_h2_max 180
+blue_h_min 95
+blue_h_max 130
+s_min 90
+v_min 90
+# 蓝色判据（实机需实测后调整）：B-G/B-R 通道差 + 亮度
+v_min_blue 130
+blue_b_g_min 15
+blue_b_r_min 15
+
+# ---- L2 形态学 ----
+open_kernel 1
+close_kernel 5
+vopen_kernel 5
+
+# ---- L4 灯条筛选 ----
+min_area 3
+max_area 80000
+min_ratio 2.0
+max_ratio 15
+max_tilt 25
+
+# ---- L5 配对 ----
+max_center_y_diff 1.5
+pair_dist_min 0.6
+pair_dist_max 4.0
+max_angle_diff 15
+max_pair_score 0.12
+
+# ---- L6 末级判别（相对亮度判定）----
+digit_ratio_min 0.01
+digit_v_min 80
+digit_v_margin 35
+digit_s_max 90
+
+# ---- 调试 ----
+verbose 1

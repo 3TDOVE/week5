@@ -1,0 +1,2 @@
+Invoking command in '/home/dove/armor_ws/build/armor_detector_core': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/dove/armor_ws/build/armor_detector_core -- -j32 -l32
+Invoked command in '/home/dove/armor_ws/build/armor_detector_core' returned '2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/dove/armor_ws/build/armor_detector_core -- -j32 -l32

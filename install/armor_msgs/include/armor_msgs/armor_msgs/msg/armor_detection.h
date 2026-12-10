@@ -1,0 +1,1 @@
+/home/dove/armor_ws/build/armor_msgs/rosidl_generator_c/armor_msgs/msg/armor_detection.h

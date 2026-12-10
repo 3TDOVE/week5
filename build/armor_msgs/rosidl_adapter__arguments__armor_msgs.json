@@ -1,0 +1,7 @@
+{
+  "package_name": "armor_msgs",
+  "non_idl_tuples": [
+    "/home/dove/armor_ws/src/armor_msgs:msg/Armor.msg",
+    "/home/dove/armor_ws/src/armor_msgs:msg/ArmorDetection.msg"
+  ]
+}

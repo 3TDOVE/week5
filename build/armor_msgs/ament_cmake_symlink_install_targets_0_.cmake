@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/dove/armor_ws/build/armor_msgs/rosidl_generator_py/armor_msgs/armor_msgs_s__rosidl_typesupport_fastrtps_c.so" "TARGETS" "armor_msgs_s__rosidl_typesupport_fastrtps_c" "DESTINATION" "lib/python3.12/site-packages/armor_msgs")

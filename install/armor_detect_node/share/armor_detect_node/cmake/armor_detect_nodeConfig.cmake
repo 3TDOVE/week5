@@ -1,0 +1,1 @@
+/home/dove/armor_ws/build/armor_detect_node/ament_cmake_core/armor_detect_nodeConfig.cmake

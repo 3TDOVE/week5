@@ -1,0 +1,1 @@
+/home/dove/armor_ws/build/armor_msgs/rosidl_generator_c/armor_msgs/msg/rosidl_generator_c__visibility_control.h

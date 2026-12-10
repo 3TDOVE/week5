@@ -1,0 +1,12 @@
+/home/dove/armor_ws/build/armor_detector_core/CMakeFiles/uninstall.dir
+/home/dove/armor_ws/build/armor_detector_core/CMakeFiles/armor_detector_core_uninstall.dir
+/home/dove/armor_ws/build/armor_detector_core/CMakeFiles/armor_detector_core.dir
+/home/dove/armor_ws/build/armor_detector_core/CMakeFiles/offline_detect.dir
+/home/dove/armor_ws/build/armor_detector_core/CMakeFiles/pixel_probe.dir
+/home/dove/armor_ws/build/armor_detector_core/CMakeFiles/test.dir
+/home/dove/armor_ws/build/armor_detector_core/CMakeFiles/edit_cache.dir
+/home/dove/armor_ws/build/armor_detector_core/CMakeFiles/rebuild_cache.dir
+/home/dove/armor_ws/build/armor_detector_core/CMakeFiles/list_install_components.dir
+/home/dove/armor_ws/build/armor_detector_core/CMakeFiles/install.dir
+/home/dove/armor_ws/build/armor_detector_core/CMakeFiles/install/local.dir
+/home/dove/armor_ws/build/armor_detector_core/CMakeFiles/install/strip.dir
