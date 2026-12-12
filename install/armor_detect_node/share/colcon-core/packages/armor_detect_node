@@ -1,1 +1,1 @@
-armor_detector_core:armor_msgs:cv_bridge:libopencv-dev:rclcpp:sensor_msgs
+armor_detector_core:armor_msgs:cv_bridge:libopencv-dev:rclcpp:sensor_msgs:std_srvs

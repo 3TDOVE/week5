@@ -194,7 +194,6 @@ CMakeFiles/armor_msgs_uninstall.dir/clean:
 # Target rules for target CMakeFiles/armor_msgs.dir
 
 # All Build rule for target.
-CMakeFiles/armor_msgs.dir/all: armor_msgs__rs/CMakeFiles/armor_msgs__rs.dir/all
 CMakeFiles/armor_msgs.dir/all: CMakeFiles/armor_msgs__rosidl_generator_type_description.dir/all
 CMakeFiles/armor_msgs.dir/all: CMakeFiles/armor_msgs__rosidl_generator_c.dir/all
 CMakeFiles/armor_msgs.dir/all: CMakeFiles/armor_msgs__rosidl_typesupport_fastrtps_c.dir/all
@@ -204,6 +203,7 @@ CMakeFiles/armor_msgs.dir/all: CMakeFiles/armor_msgs__cpp.dir/all
 CMakeFiles/armor_msgs.dir/all: CMakeFiles/armor_msgs__rosidl_typesupport_fastrtps_cpp.dir/all
 CMakeFiles/armor_msgs.dir/all: CMakeFiles/armor_msgs__rosidl_typesupport_introspection_cpp.dir/all
 CMakeFiles/armor_msgs.dir/all: CMakeFiles/armor_msgs__rosidl_typesupport_cpp.dir/all
+CMakeFiles/armor_msgs.dir/all: armor_msgs__rs/CMakeFiles/armor_msgs__rs.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/armor_msgs.dir/build.make CMakeFiles/armor_msgs.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/armor_msgs.dir/build.make CMakeFiles/armor_msgs.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/dove/armor_ws/build/armor_msgs/CMakeFiles --progress-num= "Built target armor_msgs"
@@ -518,9 +518,9 @@ CMakeFiles/ament_cmake_python_build_armor_msgs_egg.dir/clean:
 # Target rules for target CMakeFiles/armor_msgs__rosidl_generator_py.dir
 
 # All Build rule for target.
-CMakeFiles/armor_msgs__rosidl_generator_py.dir/all: armor_msgs__py/CMakeFiles/armor_msgs__py.dir/all
 CMakeFiles/armor_msgs__rosidl_generator_py.dir/all: CMakeFiles/armor_msgs__rosidl_generator_c.dir/all
 CMakeFiles/armor_msgs__rosidl_generator_py.dir/all: CMakeFiles/armor_msgs__rosidl_typesupport_c.dir/all
+CMakeFiles/armor_msgs__rosidl_generator_py.dir/all: armor_msgs__py/CMakeFiles/armor_msgs__py.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/armor_msgs__rosidl_generator_py.dir/build.make CMakeFiles/armor_msgs__rosidl_generator_py.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/armor_msgs__rosidl_generator_py.dir/build.make CMakeFiles/armor_msgs__rosidl_generator_py.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/dove/armor_ws/build/armor_msgs/CMakeFiles --progress-num=11,12,13 "Built target armor_msgs__rosidl_generator_py"
@@ -546,11 +546,11 @@ CMakeFiles/armor_msgs__rosidl_generator_py.dir/clean:
 # Target rules for target CMakeFiles/armor_msgs_s__rosidl_typesupport_fastrtps_c.dir
 
 # All Build rule for target.
-CMakeFiles/armor_msgs_s__rosidl_typesupport_fastrtps_c.dir/all: armor_msgs__py/CMakeFiles/armor_msgs__py.dir/all
 CMakeFiles/armor_msgs_s__rosidl_typesupport_fastrtps_c.dir/all: CMakeFiles/armor_msgs__rosidl_generator_c.dir/all
 CMakeFiles/armor_msgs_s__rosidl_typesupport_fastrtps_c.dir/all: CMakeFiles/armor_msgs__rosidl_typesupport_fastrtps_c.dir/all
 CMakeFiles/armor_msgs_s__rosidl_typesupport_fastrtps_c.dir/all: CMakeFiles/armor_msgs__rosidl_typesupport_c.dir/all
 CMakeFiles/armor_msgs_s__rosidl_typesupport_fastrtps_c.dir/all: CMakeFiles/armor_msgs__rosidl_generator_py.dir/all
+CMakeFiles/armor_msgs_s__rosidl_typesupport_fastrtps_c.dir/all: armor_msgs__py/CMakeFiles/armor_msgs__py.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/armor_msgs_s__rosidl_typesupport_fastrtps_c.dir/build.make CMakeFiles/armor_msgs_s__rosidl_typesupport_fastrtps_c.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/armor_msgs_s__rosidl_typesupport_fastrtps_c.dir/build.make CMakeFiles/armor_msgs_s__rosidl_typesupport_fastrtps_c.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/dove/armor_ws/build/armor_msgs/CMakeFiles --progress-num=42,43 "Built target armor_msgs_s__rosidl_typesupport_fastrtps_c"
@@ -576,11 +576,11 @@ CMakeFiles/armor_msgs_s__rosidl_typesupport_fastrtps_c.dir/clean:
 # Target rules for target CMakeFiles/armor_msgs_s__rosidl_typesupport_introspection_c.dir
 
 # All Build rule for target.
-CMakeFiles/armor_msgs_s__rosidl_typesupport_introspection_c.dir/all: armor_msgs__py/CMakeFiles/armor_msgs__py.dir/all
 CMakeFiles/armor_msgs_s__rosidl_typesupport_introspection_c.dir/all: CMakeFiles/armor_msgs__rosidl_generator_c.dir/all
 CMakeFiles/armor_msgs_s__rosidl_typesupport_introspection_c.dir/all: CMakeFiles/armor_msgs__rosidl_typesupport_introspection_c.dir/all
 CMakeFiles/armor_msgs_s__rosidl_typesupport_introspection_c.dir/all: CMakeFiles/armor_msgs__rosidl_typesupport_c.dir/all
 CMakeFiles/armor_msgs_s__rosidl_typesupport_introspection_c.dir/all: CMakeFiles/armor_msgs__rosidl_generator_py.dir/all
+CMakeFiles/armor_msgs_s__rosidl_typesupport_introspection_c.dir/all: armor_msgs__py/CMakeFiles/armor_msgs__py.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/armor_msgs_s__rosidl_typesupport_introspection_c.dir/build.make CMakeFiles/armor_msgs_s__rosidl_typesupport_introspection_c.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/armor_msgs_s__rosidl_typesupport_introspection_c.dir/build.make CMakeFiles/armor_msgs_s__rosidl_typesupport_introspection_c.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/dove/armor_ws/build/armor_msgs/CMakeFiles --progress-num=44,45 "Built target armor_msgs_s__rosidl_typesupport_introspection_c"
@@ -606,10 +606,10 @@ CMakeFiles/armor_msgs_s__rosidl_typesupport_introspection_c.dir/clean:
 # Target rules for target CMakeFiles/armor_msgs_s__rosidl_typesupport_c.dir
 
 # All Build rule for target.
-CMakeFiles/armor_msgs_s__rosidl_typesupport_c.dir/all: armor_msgs__py/CMakeFiles/armor_msgs__py.dir/all
 CMakeFiles/armor_msgs_s__rosidl_typesupport_c.dir/all: CMakeFiles/armor_msgs__rosidl_generator_c.dir/all
 CMakeFiles/armor_msgs_s__rosidl_typesupport_c.dir/all: CMakeFiles/armor_msgs__rosidl_typesupport_c.dir/all
 CMakeFiles/armor_msgs_s__rosidl_typesupport_c.dir/all: CMakeFiles/armor_msgs__rosidl_generator_py.dir/all
+CMakeFiles/armor_msgs_s__rosidl_typesupport_c.dir/all: armor_msgs__py/CMakeFiles/armor_msgs__py.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/armor_msgs_s__rosidl_typesupport_c.dir/build.make CMakeFiles/armor_msgs_s__rosidl_typesupport_c.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/armor_msgs_s__rosidl_typesupport_c.dir/build.make CMakeFiles/armor_msgs_s__rosidl_typesupport_c.dir/build
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/dove/armor_ws/build/armor_msgs/CMakeFiles --progress-num=40,41 "Built target armor_msgs_s__rosidl_typesupport_c"

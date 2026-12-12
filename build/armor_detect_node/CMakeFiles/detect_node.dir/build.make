@@ -92,6 +92,12 @@ detect_node_EXTERNAL_OBJECTS =
 
 detect_node: CMakeFiles/detect_node.dir/src/detect_node.cpp.o
 detect_node: CMakeFiles/detect_node.dir/build.make
+detect_node: /opt/ros/jazzy/lib/libstd_srvs__rosidl_typesupport_fastrtps_c.so
+detect_node: /opt/ros/jazzy/lib/libstd_srvs__rosidl_typesupport_introspection_c.so
+detect_node: /opt/ros/jazzy/lib/libstd_srvs__rosidl_typesupport_fastrtps_cpp.so
+detect_node: /opt/ros/jazzy/lib/libstd_srvs__rosidl_typesupport_introspection_cpp.so
+detect_node: /opt/ros/jazzy/lib/libstd_srvs__rosidl_typesupport_cpp.so
+detect_node: /opt/ros/jazzy/lib/libstd_srvs__rosidl_generator_py.so
 detect_node: /home/dove/armor_ws/install/armor_detector_core/lib/libarmor_detector_core.so
 detect_node: /home/dove/armor_ws/install/armor_msgs/lib/libarmor_msgs__rosidl_typesupport_fastrtps_c.so
 detect_node: /home/dove/armor_ws/install/armor_msgs/lib/libarmor_msgs__rosidl_typesupport_introspection_c.so
@@ -136,6 +142,8 @@ detect_node: /usr/lib/x86_64-linux-gnu/libopencv_viz.so.4.6.0
 detect_node: /usr/lib/x86_64-linux-gnu/libopencv_wechat_qrcode.so.4.6.0
 detect_node: /usr/lib/x86_64-linux-gnu/libopencv_xobjdetect.so.4.6.0
 detect_node: /usr/lib/x86_64-linux-gnu/libopencv_xphoto.so.4.6.0
+detect_node: /opt/ros/jazzy/lib/libstd_srvs__rosidl_typesupport_c.so
+detect_node: /opt/ros/jazzy/lib/libstd_srvs__rosidl_generator_c.so
 detect_node: /usr/lib/x86_64-linux-gnu/libopencv_phase_unwrapping.so.4.6.0
 detect_node: /usr/lib/x86_64-linux-gnu/libopencv_optflow.so.4.6.0
 detect_node: /usr/lib/x86_64-linux-gnu/libopencv_highgui.so.4.6.0

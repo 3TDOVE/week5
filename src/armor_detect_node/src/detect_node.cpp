@@ -7,6 +7,7 @@
 #include <iomanip>
 #include <iostream>
 #include <memory>
+#include <mutex>
 #include <string>
 #include <vector>
 
@@ -14,6 +15,7 @@
 
 #include <rclcpp/rclcpp.hpp>
 #include <sensor_msgs/msg/image.hpp>
+#include <std_srvs/srv/trigger.hpp>
 #include <cv_bridge/cv_bridge.hpp>   // Jazzy 版：include 目录已含 cv_bridge/，所以这里只写两层
 
 #include "armor_msgs/msg/armor.hpp"
@@ -28,11 +30,13 @@ public:
     this->declare_parameter("params_file", "");             // 实机参数文件路径
     this->declare_parameter("save_dir", "/tmp/armor_save"); // 留样保存目录
     this->declare_parameter("log_period", 100);             // 每 N 帧打一次耗时统计
+    this->declare_parameter("rotate", 0);                   // 相机横装时旋转：0=不转 1=顺90° 2=180° 3=逆90°
 
     const std::string topic = this->get_parameter("image_topic").as_string();
     const std::string params_file = this->get_parameter("params_file").as_string();
     save_dir_ = this->get_parameter("save_dir").as_string();
     log_period_ = this->get_parameter("log_period").as_int();
+    rotate_code_ = this->get_parameter("rotate").as_int();
 
     std::error_code ec;
     std::filesystem::create_directories(save_dir_, ec);
@@ -57,6 +61,19 @@ public:
     pub_img_ = this->create_publisher<sensor_msgs::msg::Image>(
         "armor_detection/result_image", rclcpp::SensorDataQoS());
 
+    // ---- 留样服务：命令行一键触发，不依赖窗口焦点（演示更稳）----
+    save_srv_ = this->create_service<std_srvs::srv::Trigger>(
+        "~/save_snapshot",
+        [this](const std::shared_ptr<std_srvs::srv::Trigger::Request>,
+               std::shared_ptr<std_srvs::srv::Trigger::Response> response) {
+          {
+            std::lock_guard<std::mutex> lock(save_mutex_);
+            save_requested_ = true;
+          }
+          response->success = true;
+          response->message = "已请求留样，将在下一帧保存到 save_dir";
+        });
+
     RCLCPP_INFO(this->get_logger(),
                 "检测节点启动：订阅 %s (keep_last(1))；发布 armor_detection 与结果图",
                 topic.c_str());
@@ -79,6 +96,21 @@ private:
       return;
     }
 
+    // 可选旋转（相机横装时用）：把画面转正再检测，保证"灯条竖直"的先验成立
+    if (rotate_code_ == 1) {
+      cv::Mat r;
+      cv::rotate(img, r, cv::ROTATE_90_CLOCKWISE);
+      img = r;
+    } else if (rotate_code_ == 2) {
+      cv::Mat r;
+      cv::rotate(img, r, cv::ROTATE_180);
+      img = r;
+    } else if (rotate_code_ == 3) {
+      cv::Mat r;
+      cv::rotate(img, r, cv::ROTATE_90_COUNTERCLOCKWISE);
+      img = r;
+    }
+
     const auto t0 = std::chrono::steady_clock::now();
 
     // ===== 调核心库（无状态；有目标/无目标都继续处理）=====
@@ -93,6 +125,15 @@ private:
     const int key = cv::waitKey(1);
     if (key == 's' || key == 'S') saveSample(img, view, targets, msg);
     if (key == 'q' || key == 'Q') rclcpp::shutdown();
+
+    // ---- 留样服务触发（与按键等价，命令行可调）----
+    {
+      std::lock_guard<std::mutex> lock(save_mutex_);
+      if (save_requested_) {
+        save_requested_ = false;
+        saveSample(img, view, targets, msg);
+      }
+    }
 
     // ===== 检测消息：一帧一条，透传 header；无目标时 armors 为空数组 =====
     armor_msgs::msg::ArmorDetection out;
@@ -171,9 +212,13 @@ private:
   rclcpp::Subscription<sensor_msgs::msg::Image>::SharedPtr sub_;
   rclcpp::Publisher<armor_msgs::msg::ArmorDetection>::SharedPtr pub_;
   rclcpp::Publisher<sensor_msgs::msg::Image>::SharedPtr pub_img_;
+  rclcpp::Service<std_srvs::srv::Trigger>::SharedPtr save_srv_;
+  std::mutex save_mutex_;
+  bool save_requested_{false};
   armor_detector::DetectParams params_;
   std::string save_dir_;
   int log_period_ = 100;
+  int rotate_code_{0};
   int frame_count_ = 0;
   double sum_ms_ = 0.0;
   double max_ms_ = 0.0;

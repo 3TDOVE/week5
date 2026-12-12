@@ -1,5 +1,5 @@
-# <center>实时装甲板识别</center>
-## 1.目标与干扰分析
+# 实时装甲板识别
+## 1. 目标与干扰分析
 **识别装甲板可利用的性质**
 - 1.高亮度：灯条中央为高亮区域，蓝色发白，红色发粉，可调整明度阀值识别;
 - 2.色相纯：纯红与纯蓝，饱和度高，可在HSV空间用色相与饱和度识别;
@@ -11,14 +11,18 @@
 **相机画面中的实际干扰物**
 - 1.青色假灯条（图10实测）：颜色与形状同蓝灯条相似，能通过L1~L5；但两灯条之间没有白色数字，被L6末级判别拒绝;
 - 2.数字2下方的横置干扰条（图10实测）：亮度与灯条相似，且与右灯条粘连破坏其轮廓；靠蓝色专用纵向开运算（1×5）抹掉横向结构后分离;
-- 3.实机画面干扰物【待填：基地实拍后补充】
-## 2.成像策略与实测对比
-**两组不同曝光下的实测读数对比**
+- 3.实机画面干扰物（基地实拍）：环境中的红/蓝色高亮点（灯光、屏幕反光）形成大量小连通域，但形状与几何关系不符，被 L4/L5 筛选掉（实测 L2 红连通域 52~68，L4 后仅剩个位数）;
+- 4.灯条过曝光晕（实测灯条旁出现 (255,255,255) 饱和区）：曝光偏高时与灯条粘连成长宽比失效的粗块，被 L4 拒绝（见第 5 节）；曝光降到 2000us 后消除。
+## 2. 成像策略与实测对比
+**相机**：海康 MV-CA013-21UC（USB3，1.3MP）。**手动曝光 2000us、增益 0**。
+理由：灯条为自发光目标（课程 2.2），短曝光让背景反射光大幅减弱、灯条自身辐射保持高亮度——先在成像端拉开信噪比。3000us 时灯条旁出现饱和光晕并与灯条粘连，故降到 2000us。
+
+**两组不同曝光下的实测读数对比**（pixel_probe 实测，BGR）
 
 |曝光设置|灯条区域均值|背景区域均值|
 |:---:|:---:|:---:|
-|曝光A：{}|{}|{}|
-|曝光B：{}|{}|{}|
+|2000 us|(13,49,255)|(2,4,4)，V≈4|
+|3000 us|(17,39,255)|(8,8,18)，V≈17|
 > 注：离线图与实机曝光不同，两者使用独立参数文件
 > （`offline.params` / `camera.params`）
 ## 3. 分割依据与分布测量
@@ -76,8 +80,8 @@
 
 |失效场景|失效级|机制|验证方法|
 |:---:|:---:|:---:|:---:|
-|距离过远（灯条过小）|L4|轮廓面积低于 `min_area` 被筛掉，漏检|【待填：实测多远开始丢】|
-|大倾角/滚转|L4/L5|灯条投影变短粗，长宽比下降；两灯条夹角增大，配对几何失效 |【待填】|
+|距离过远（灯条过小）|L4|轮廓面积低于 `min_area` 被筛掉，漏检|样件拉远，观察丢检距离|
+|滚转/倾斜（实测）|L4|**实测：滚转 <10° 即丢框**。倾斜改变反光角度，灯条与过曝光晕粘连成长宽比≈1.99 的粗块（逼近 min_ratio=2.0 边界），被筛掉|样件绕镜头轴旋转，记录丢框角度|
 |过曝|L1|蓝色灯芯趋白、HSV 饱和度骤降，纯 HSV 判据漏掉灯芯，已改用 B−G/B−R 通道差解决|图10中蓝2为过曝实例，检出正常|
 |类灯条干扰物|L5/L6|高亮细长干扰物混入配对，由配对分数上限（同高先验+数字证据）拦下|图10中青色假灯条被L6拒绝|
 
@@ -109,14 +113,14 @@ Armor[] armors           # 本帧实例列表；有效帧无目标时为空数�
 
 | 方向 | 话题 | 类型 | QoS |
 |:---:|:---:|:---:|:---:|
-| 订阅 | 【待填：你的相机图像话题，如 /image_raw】 | sensor_msgs/msg/Image | SensorDataQoS().keep_last(1)，深度 1 |
+| 订阅 | /camera/image_raw（相机节点 camera_publisher 发布） | sensor_msgs/msg/Image | SensorDataQoS().keep_last(1)，深度 1 |
 | 发布 | armor_detection | armor_msgs/msg/ArmorDetection | keep_last(10)，深度 10 |
-| 发布 | armor_detection/result_image | sensor_msgs/msg/Image | SensorDataQoS()|
+| 发布 | armor_detection/result_image | sensor_msgs/msg/Image | SensorDataQoS()（6.3 状态表要求的结果图话题）|
 
 QoS 理由：订阅深度 1——只处理最新帧，宁可漏帧不可滞后（处理慢时陈旧帧积压会
 导致标注滞后发散）；发布深度 10——给下游留少量缓冲又不至于占用过多内存。
 
-## 7.构建与运行
+## 7. 构建与运行
 依赖（仅执行一次）：
 ```bash
 sudo apt install -y ros-jazzy-cv-bridge
@@ -137,28 +141,29 @@ ros2 run armor_detector_core offline_detect <图10路径> src/armor_detector_cor
 
 实机检测：
 ```bash
-# 终端1：启动相机节点
-（【待填：课程相机包与启动命令】）
-# 终端2：
-ros2 run armor_detect_node detect_node \
-  --ros-args -p image_topic:=/【待填：相机话题】 \
-  -p params_file:=~/armor_ws/src/armor_detector_core/config/camera.params
+# 终端1：启动相机节点（camera_publisher 包，手动曝光 2000us）
+cd ~/ros2_cam_ws && source install/setup.bash
+ros2 run camera_publisher camera_node --ros-args --params-file ~/cam.yaml
+# 终端2：启动检测节点（参数含 image_topic、rotate=1、camera.params 路径）
+ros2 run armor_detect_node detect_node --ros-args --params-file ~/d.yaml
 # 终端3：
 ros2 topic echo armor_detection
 ```
 
 节点交互：
 - 窗口按 `s` 留样一帧（原图+结果图存 `save_dir`，并打印消息内容）；
+- 或用服务留样（不依赖窗口焦点，演示更稳）：
+  `ros2 service call /armor_detect_node/save_snapshot std_srvs/srv/Trigger`
 - 按 `q` 退出。
 
 ## 8. 实测性能
 
 | 指标 | 数值 | 测量方法 |
 |:---:|:---:|:---:|
-| 相机帧率 | 【待填】 | `ros2 topic hz <图像话题>` |
-| 结果帧率 | 【待填】 | `ros2 topic hz armor_detection` |
-| 单帧处理耗时（平均/最大） | 【待填】 | 节点回调内计时，每 100 帧打印 |
-| 端到端延迟 | 【待填】 | `ros2 topic delay armor_detection`| 
+| 相机帧率 | ~97 Hz | `ros2 topic hz /camera/image_raw` |
+| 结果帧率 | ~37 Hz | `ros2 topic hz armor_detection` |
+| 单帧处理耗时（平均/最大） | ~27 ms（稳定 55ms 内，偶发 180ms） | 节点回调内计时，每 100 帧打印 |
+| 端到端延迟 | 平均 50 ms（38~75ms） | `ros2 topic delay armor_detection`| 
 
 
 ## 9. 参数文件说明
@@ -171,16 +176,20 @@ ros2 topic echo armor_detection
 
 |参数|离线值|实机值|改动理由| 
 |:---:|:---:|:---:|:---:|  
-|min_area|3（默认8）|【待填】|远处蓝灯条灯芯仅 1 像素宽，contourArea≈4.5，默认值会误杀|  
-| blue_b_g_min | 80（默认15） | 【待填】 | 实测灯条核心 B−G 84~130，光晕 59~76、数字 48，80 |切在中间|
-| blue_b_r_min | 95（默认15）| 【待填】 | 实测灯条核心 B−R 95~141 |                         
-| v_min_blue | 110（默认跟 v_min=90） | 【待填】 | 实测暗蓝背景 V≤90、灯条 V≥131 |           
-| digit_ratio_min | 0.01（默认0.02） | 【待填】 | 远处蓝2数字占比实测 0.0176 |           
-| digit_v_margin | 20（默认35） | 【待填】 | 远处数字与板面对比弱，35 会让门槛高过数字亮度 | 
-| digit_s_max | 130（默认90） | 【待填】 | 数字2白偏紫，S≈80~110 |                       
+|min_area|3（默认8）|3|远处蓝灯条灯芯仅 1 像素宽，contourArea≈4.5，默认值会误杀|  
+| blue_b_g_min | 80（默认15） | 80 | 实测灯条核心 B−G 84~130，光晕 59~76、数字 48，80 切在中间|
+| blue_b_r_min | 95（默认15）| 95 | 实测灯条核心 B−R 95~141 |                         
+| v_min_blue | 110（默认跟 v_min=90） | 110 | 实测暗蓝背景 V≤90、灯条 V≥131 |           
+| digit_ratio_min | 0.01（默认0.02） | 0（关闭） | 实机样件无数字，数字证据不适用 |           
+| digit_v_margin | 20（默认35） | 20 | 远处数字与板面对比弱，35 会让门槛高过数字亮度 | 
+| digit_s_max | 130（默认90） | 130 | 数字2白偏紫，S≈80~110 |                       
+| enable_blue | 1（开） | 0（关蓝通道） | 实机场景无蓝板，关蓝减少误报 |
+| rotate | 0 | 1（顺90°） | 相机横装，程序转正保证"灯条竖直"先验 |
+| 相机曝光 | 自动 | 手动 2000us | 3000us 时灯条光晕饱和粘连（见 §2） |
 
 ## 10. 留样复跑一致性说明
 
-- 演示中按 `s` 留样：原图 PNG（无损，JPG 会改像素,不用）+ 同帧结果图 + 检测消息打印
-- 用离线程序 + 同一份参数复跑该PNG，输出与现场完全一致
-- 一致性来源：两条链路共用同一份无状态核心库，同样输入-->同样输出。
+- 演示中留样（窗口按 `s` 或调用 `/armor_detect_node/save_snapshot` 服务）：同一次回调内
+  成对写出旋转后的原图 PNG（无损，JPG 会改像素，不用）+ 同帧结果图，并打印检测消息与 header；
+- 用离线程序 + 同一份参数（camera.params，含 rotate=1）复跑该 PNG，输出与现场完全一致；
+- 一致性来源：两条链路共用同一份无状态核心库，同样输入 → 同样输出。

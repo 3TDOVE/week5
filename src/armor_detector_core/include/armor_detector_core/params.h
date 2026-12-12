@@ -20,6 +20,9 @@ struct DetectParams {
   int v_min_blue = -1;    // 蓝色亮度下限；-1 = 跟随 v_min（课程 2.2.2：红蓝亮度不同）
   int blue_b_g_min = 15;  // 蓝色判据：B-G ≥ 该值（排除白色与青色）
   int blue_b_r_min = 15;  // 蓝色判据：B-R ≥ 该值
+  bool enable_blue = true;  // 场景无蓝板时设 0，关闭蓝色通道（减少误报）
+  int rotate = 0;   // 图像旋转（离线复跑用，与检测节点 rotate 参数一致）：
+                    // 0=不转 1=顺90° 2=180° 3=逆90°
 
   // ---- L2 形态学 ----
   int open_kernel = 1;    // 开运算核大小（自动补成奇数）；1 表示不做

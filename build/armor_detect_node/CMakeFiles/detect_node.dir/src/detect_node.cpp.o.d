@@ -199,7 +199,9 @@ CMakeFiles/detect_node.dir/src/detect_node.cpp.o: \
  /usr/include/c++/13/bits/atomic_base.h \
  /usr/include/c++/13/bits/atomic_lockfree_defines.h \
  /usr/include/c++/13/backward/auto_ptr.h \
- /usr/include/c++/13/pstl/glue_memory_defs.h \
+ /usr/include/c++/13/pstl/glue_memory_defs.h /usr/include/c++/13/mutex \
+ /usr/include/c++/13/bits/std_mutex.h \
+ /usr/include/c++/13/bits/unique_lock.h \
  /usr/include/opencv4/opencv2/opencv.hpp \
  /usr/include/opencv4/opencv2/opencv_modules.hpp \
  /usr/include/opencv4/opencv2/core.hpp \
@@ -262,9 +264,7 @@ CMakeFiles/detect_node.dir/src/detect_node.cpp.o: \
  /usr/include/opencv4/opencv2/core/operations.hpp \
  /usr/include/opencv4/opencv2/core/cvstd.inl.hpp \
  /usr/include/c++/13/complex \
- /usr/include/opencv4/opencv2/core/utility.hpp /usr/include/c++/13/mutex \
- /usr/include/c++/13/bits/std_mutex.h \
- /usr/include/c++/13/bits/unique_lock.h \
+ /usr/include/opencv4/opencv2/core/utility.hpp \
  /usr/include/opencv4/opencv2/core/optim.hpp \
  /usr/include/opencv4/opencv2/core/ovx.hpp \
  /usr/include/opencv4/opencv2/core/cvdef.h \
@@ -814,6 +814,12 @@ CMakeFiles/detect_node.dir/src/detect_node.cpp.o: \
  /opt/ros/jazzy/include/std_msgs/std_msgs/msg/detail/header__traits.hpp \
  /opt/ros/jazzy/include/sensor_msgs/sensor_msgs/msg/detail/image__type_support.hpp \
  /opt/ros/jazzy/include/sensor_msgs/sensor_msgs/msg/rosidl_generator_cpp__visibility_control.hpp \
+ /opt/ros/jazzy/include/std_srvs/std_srvs/srv/trigger.hpp \
+ /opt/ros/jazzy/include/std_srvs/std_srvs/srv/detail/trigger__struct.hpp \
+ /opt/ros/jazzy/include/std_srvs/std_srvs/srv/detail/trigger__builder.hpp \
+ /opt/ros/jazzy/include/std_srvs/std_srvs/srv/detail/trigger__traits.hpp \
+ /opt/ros/jazzy/include/std_srvs/std_srvs/srv/detail/trigger__type_support.hpp \
+ /opt/ros/jazzy/include/std_srvs/std_srvs/msg/rosidl_generator_cpp__visibility_control.hpp \
  /opt/ros/jazzy/include/cv_bridge/cv_bridge/cv_bridge.hpp \
  /opt/ros/jazzy/include/sensor_msgs/sensor_msgs/msg/compressed_image.hpp \
  /opt/ros/jazzy/include/sensor_msgs/sensor_msgs/msg/detail/compressed_image__struct.hpp \
@@ -853,5 +859,5 @@ CMakeFiles/detect_node.dir/src/detect_node.cpp.o: \
  /home/dove/armor_ws/install/armor_msgs/include/armor_msgs/armor_msgs/msg/detail/armor_detection__builder.hpp \
  /home/dove/armor_ws/install/armor_msgs/include/armor_msgs/armor_msgs/msg/detail/armor_detection__traits.hpp \
  /home/dove/armor_ws/install/armor_msgs/include/armor_msgs/armor_msgs/msg/detail/armor_detection__type_support.hpp \
- /home/dove/armor_ws/install/armor_detector_core/include/armor_detector_core/detector.h \
- /home/dove/armor_ws/install/armor_detector_core/include/armor_detector_core/params.h
+ /home/dove/armor_ws/src/armor_detector_core/include/armor_detector_core/detector.h \
+ /home/dove/armor_ws/src/armor_detector_core/include/armor_detector_core/params.h

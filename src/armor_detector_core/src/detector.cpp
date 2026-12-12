@@ -248,6 +248,7 @@ std::vector<ArmorTarget> detect(const cv::Mat& img, const DetectParams& p, Stage
 
   std::vector<LightBar> bars;
   for (ArmorColor color : {ArmorColor::RED, ArmorColor::BLUE}) {
+    if (color == ArmorColor::BLUE && !p.enable_blue) continue;  // 场景无蓝板时关闭蓝色通道
     cv::Mat mask = makeMask(img, hsv, p, color);           // L1 + L2
 
     // 统计 L2 掩码连通域数（逐级通过表数据）

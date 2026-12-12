@@ -52,6 +52,8 @@ bool loadParams(const std::string& path, DetectParams& p) {
     else if (key == "v_min_blue")        p.v_min_blue = static_cast<int>(value);
     else if (key == "blue_b_g_min")      p.blue_b_g_min = static_cast<int>(value);
     else if (key == "blue_b_r_min")      p.blue_b_r_min = static_cast<int>(value);
+    else if (key == "enable_blue")       p.enable_blue = (value != 0.0);
+    else if (key == "rotate")            p.rotate = static_cast<int>(value);
     else if (key == "open_kernel")       p.open_kernel = static_cast<int>(value);
     else if (key == "close_kernel")      p.close_kernel = static_cast<int>(value);
     else if (key == "vopen_kernel")      p.vopen_kernel = static_cast<int>(value);

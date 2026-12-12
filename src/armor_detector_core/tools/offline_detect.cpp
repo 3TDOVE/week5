@@ -36,6 +36,21 @@ int main(int argc, char** argv) {
     return 1;
   }
 
+  // 旋转（与实机检测节点的 rotate 参数一致：相机横装时先转正再检测）
+  if (params.rotate == 1) {
+    cv::Mat r;
+    cv::rotate(img, r, cv::ROTATE_90_CLOCKWISE);
+    img = r;
+  } else if (params.rotate == 2) {
+    cv::Mat r;
+    cv::rotate(img, r, cv::ROTATE_180);
+    img = r;
+  } else if (params.rotate == 3) {
+    cv::Mat r;
+    cv::rotate(img, r, cv::ROTATE_90_COUNTERCLOCKWISE);
+    img = r;
+  }
+
   // 调用核心库（与 ROS2 节点共用同一份代码——这是"离线复跑与现场一致"的保证）
   armor_detector::StageStats stats;
   auto targets = armor_detector::detect(img, params, &stats);

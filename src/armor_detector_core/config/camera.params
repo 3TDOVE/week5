@@ -37,10 +37,12 @@ max_angle_diff 15
 max_pair_score 0.12
 
 # ---- L6 末级判别（相对亮度判定）----
-digit_ratio_min 0.01
+digit_ratio_min 0
 digit_v_min 80
 digit_v_margin 35
 digit_s_max 90
 
 # ---- 调试 ----
 verbose 1
+enable_blue 0
+rotate 1 
