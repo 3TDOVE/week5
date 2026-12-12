@@ -123,19 +123,28 @@ QoS 理由：订阅深度 1——只处理最新帧，宁可漏帧不可滞后�
 ## 7. 构建与运行
 依赖（仅执行一次）：
 ```bash
-sudo apt install -y ros-jazzy-cv-bridge
+sudo apt install -y ros-jazzy-cv-bridge python3-numpy
 ```
 
-构建：
+构建（armor_ws，三个包：核心库 / 消息接口 / 检测节点）：
 ```bash
 cd ~/armor_ws
 colcon build --symlink-install
 source install/setup.bash
 ```
 
-离线检测：
+构建（相机包 ros2_cam_ws，camera_publisher）：
+```bash
+cd ~/ros2_cam_ws
+source /opt/ros/jazzy/setup.bash
+colcon build --packages-select camera_publisher
+source install/setup.bash
+```
+
+离线检测（图 10）：
 ```bash
 cd ~/armor_ws
+source install/setup.bash
 ros2 run armor_detector_core offline_detect <图10路径> src/armor_detector_core/config/offline.params
 ```
 
@@ -148,6 +157,20 @@ ros2 run camera_publisher camera_node --ros-args --params-file ~/cam.yaml
 ros2 run armor_detect_node detect_node --ros-args --params-file ~/d.yaml
 # 终端3：
 ros2 topic echo armor_detection
+```
+
+（注：`~/cam.yaml` 与 `~/d.yaml` 为参数文件快捷方式，分别指向相机包
+`config/camera.yaml` 与检测节点参数文件 `detect_node.yaml`；也可直接用完整路径。）
+
+调参工具（图10/实机留样通用）：
+```bash
+# 像素探针：测某点 5x5 邻域的 BGR/HSV 真值
+ros2 run armor_detector_core pixel_probe <图像路径> <x> <y>
+# 全图扫描最红像素（快速定位灯条）
+ros2 run armor_detector_core pixel_probe <图像路径> --scan
+# 查看消息帧率 / 端到端延迟
+ros2 topic hz armor_detection
+ros2 topic delay armor_detection
 ```
 
 节点交互：
