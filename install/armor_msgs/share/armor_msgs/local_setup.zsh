@@ -1,1 +1,0 @@
-/home/dove/armor_ws/build/armor_msgs/ament_cmake_environment_hooks/local_setup.zsh

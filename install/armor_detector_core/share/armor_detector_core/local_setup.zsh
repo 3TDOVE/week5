@@ -1,1 +1,0 @@
-/home/dove/armor_ws/build/armor_detector_core/ament_cmake_environment_hooks/local_setup.zsh

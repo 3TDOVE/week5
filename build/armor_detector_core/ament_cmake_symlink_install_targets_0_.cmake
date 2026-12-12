@@ -1,1 +1,0 @@
-ament_cmake_symlink_install_targets("TARGET_FILES" "/home/dove/armor_ws/build/armor_detector_core/offline_detect" "/home/dove/armor_ws/build/armor_detector_core/pixel_probe" "TARGETS" "offline_detect" "pixel_probe" "DESTINATION" "lib/armor_detector_core")

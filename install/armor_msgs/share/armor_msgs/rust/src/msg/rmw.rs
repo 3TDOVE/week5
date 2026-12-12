@@ -1,1 +1,0 @@
-/home/dove/armor_ws/build/armor_msgs/rosidl_generator_rs/armor_msgs/rust/src/msg/rmw.rs

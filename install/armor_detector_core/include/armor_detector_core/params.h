@@ -1,1 +1,0 @@
-/home/dove/armor_ws/src/armor_detector_core/include/armor_detector_core/params.h

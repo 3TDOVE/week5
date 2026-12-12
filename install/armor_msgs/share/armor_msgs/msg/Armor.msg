@@ -1,1 +1,0 @@
-/home/dove/armor_ws/src/armor_msgs/msg/Armor.msg

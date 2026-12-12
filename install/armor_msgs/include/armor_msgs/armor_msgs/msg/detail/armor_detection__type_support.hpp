@@ -1,1 +1,0 @@
-/home/dove/armor_ws/build/armor_msgs/rosidl_generator_cpp/armor_msgs/msg/detail/armor_detection__type_support.hpp
