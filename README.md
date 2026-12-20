@@ -331,7 +331,7 @@ ros2 run camera_calib_tool calibration_capture \
   --ros-args --params-file src/camera_calib_tool/config/calib_capture.yaml \
   -p save_dir:=~/calibration/images3
 
-# 窗口看到 “BOARD OK” 后按 s，或另开终端调用服务保存当前帧：
+# 窗口看到 “BOARD OK” 后按s，或另开终端调用服务保存当前帧：
 ros2 service call /calibration_capture/save std_srvs/srv/Trigger
 ```
 
