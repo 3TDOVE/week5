@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>camera_calib_tool</name>
+  <version>0.1.0</version>
+  <description>相机标定工具：棋盘格采集节点、离线张正友标定、重投影误差与采集范围报告</description>
+  <maintainer email="you@example.com">Your Name</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>std_srvs</depend>
+  <depend>cv_bridge</depend>
+  <depend>libopencv-dev</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

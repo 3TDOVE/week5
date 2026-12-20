@@ -1,0 +1,27 @@
+# 棋盘格采集节点参数
+# 用法：
+#   ros2 run camera_calib_tool calibration_capture \
+#       --ros-args --params-file src/camera_calib_tool/config/calib_capture.yaml
+
+calibration_capture:
+  ros__parameters:
+    image_topic: "/camera/image_raw"
+    save_dir: "~/calibration/images"
+
+    # 配套棋盘格：9x6 内角点，方格 25 mm
+    cols: 9
+    rows: 6
+    square_size_m: 0.025
+
+    # 相机横装时用 1 把图像顺 90° 转正，和检测节点 rotate=1 一致；
+    # 若相机正装，改成 0。
+    rotate: 1
+
+    show_preview: true
+    # 默认手动保存（窗口按 s 或调用服务），避免拍到重复/模糊图
+    auto_save: false
+    auto_save_interval_sec: 1.0
+    max_images: 0
+
+    preview_scale: 0.5
+    window_name: "calibration_capture"

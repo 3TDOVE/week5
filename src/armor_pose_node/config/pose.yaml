@@ -1,0 +1,42 @@
+# 第四讲（上）位姿节点参数
+#
+# 先归一化相机：ros2 run camera_publisher camera_node ...
+# 再检测节点：   ros2 run armor_detect_node detect_node ...
+# 最后位姿节点： ros2 launch armor_pose_node armor_pose.launch.py
+# 或             ros2 run armor_pose_node pose_node --ros-args --params-file <本文件>
+
+armor_pose_node:
+  ros__parameters:
+    # 标定结果。支持 "~" 展开；请改成实际的 camera.yml 路径。
+    camera_yml: "~/armor_ws/config/camera.yml"
+
+    # 四个灯条端点的实物尺寸（米）：
+    #   armor_width_m  = 两灯条中心线间距
+    #   armor_height_m = 单根灯条长度
+    armor_width_m: 0.135
+    armor_height_m: 0.055
+
+    # 数据来源与输出话题（都在根命名空间下）
+    detection_topic: "armor_detection"
+    detection_image_topic: "armor_detection/result_image"
+    pose_topic: "armor_pose"
+    debug_image_topic: "armor_pose/debug_image"
+
+    # 空字符串表示沿用检测消息 header.frame_id；该值应为相机光学系。
+    # 若相机节点用了别的 frame_id，可在这里显式覆盖。
+    frame_id: ""
+
+    # 重投影 RMS 超过该值就不发布该实例；0 表示不过滤。
+    max_reproj_rms_px: 0.0
+
+    # 每帧打印位姿和候选数；拍实物测距时可打开。
+    log_pose: true
+    # 额外打印 IPPE 的第二个候选，检查平面位姿歧义。
+    log_ambiguity: false
+
+    # 同帧留样目录；服务 ~/save_sample 会写 sample_*.png / _debug.png / .detect
+    save_dir: "~/armor_pose_samples"
+
+    # 记录检测节点对原图做的旋转（0/1/2/3），仅写入快照元信息。
+    # 第三讲实机 camera.params 里是 rotate 1，因此这里填 1。
+    image_rotate: 1

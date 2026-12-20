@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>armor_pose_core</name>
+  <version>0.1.0</version>
+  <description>无状态单目位姿核心库：PnP、重投影误差与离线复算；只依赖 OpenCV，不依赖 ROS 2</description>
+  <maintainer email="you@example.com">Your Name</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>libopencv-dev</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

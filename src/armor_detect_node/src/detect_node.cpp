@@ -153,7 +153,9 @@ private:
     pub_->publish(out);                                // 无目标也发布（空数组）
 
     // ===== 结果图话题：沿用同一 header（课程 6.2 节第 4 点）=====
-    pub_img_->publish(*cv_bridge::CvImage(msg->header, "bgr8", view).toImageMsg());
+    auto result_msg = std::make_unique<sensor_msgs::msg::Image>();
+    cv_bridge::CvImage(msg->header, "bgr8", view).toImageMsg(*result_msg);
+    pub_img_->publish(std::move(result_msg));
 
     // ---- 耗时统计（README 性能表数据）----
     const auto t1 = std::chrono::steady_clock::now();
