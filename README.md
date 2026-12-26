@@ -716,7 +716,7 @@ colcon build --symlink-install --packages-select target_board_pose
 source install/setup.bash
 
 # 终端 1：相机（沿用第三讲 camera_publisher）
-# 终端 2：目标板位姿节点（原始相机 1440x1080、标定为 1080x1440 时 rotate=1）
+# 终端 2：目标板位姿节点（当前海康原始 1280x1024、标定为 1024x1280 时 rotate=1）
 ros2 launch target_board_pose target_pose.launch.py \
   camera_yml:=~/armor_ws/config/camera.yml image_rotate:=1
 

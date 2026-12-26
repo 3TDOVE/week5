@@ -50,8 +50,10 @@ def load_camera(path: str):
         raise RuntimeError(f'无法打开 {path}')
     camera_matrix = fs.getNode('camera_matrix').mat()
     distortion = fs.getNode('distortion_coefficients').mat().reshape(-1)
+    width = int(fs.getNode('image_width').real())
+    height = int(fs.getNode('image_height').real())
     fs.release()
-    return camera_matrix, distortion
+    return camera_matrix, distortion, width, height
 
 
 def rotation_from_angles(yaw: float, pitch: float, roll: float) -> np.ndarray:
@@ -171,8 +173,7 @@ def main() -> int:
     board = cv2.imread(args.target, cv2.IMREAD_COLOR)
     if board is None:
         raise RuntimeError(f'无法读取目标板图片: {args.target}')
-    camera_matrix, distortion = load_camera(args.camera)
-    height, width = 1440, 1080
+    camera_matrix, distortion, width, height = load_camera(args.camera)
     map_x, map_y = build_undistort_map(camera_matrix, distortion, width,
                                        height)
     backgrounds = [item for item in args.backgrounds.split(',') if item]

@@ -89,7 +89,7 @@ ros2 run camera_publisher camera_node --ros-args --params-file ~/cam.yaml
 
 ```bash
 cd ~/armor_ws && source install/setup.bash
-# 实机图像 1440x1080、标定文件为 1080x1440 时，image_rotate=1（默认）
+# 当前海康实机图像 1280x1024、标定文件为 1024x1280 时，image_rotate=1（默认）
 ros2 launch target_board_pose target_pose.launch.py \
   camera_yml:=~/armor_ws/config/camera.yml \
   image_rotate:=1
@@ -102,7 +102,7 @@ ros2 run target_board_pose target_pose_node \
   --ros-args --params-file ~/armor_ws/src/target_board_pose/config/target_pose.yaml
 ```
 
-已旋转成 1080×1440 的离线图像/视频流请令 `image_rotate:=0`。
+已旋转成 1024×1280 的离线图像/视频流请令 `image_rotate:=0`。
 
 **使用迈德威视**：仓库已生成单独标定 `config/camera_mindvision.yml`（1280×1024，
 20 张 9×6 棋盘格，RMS 0.386 px，`image_rotate=0`）。相机节点需显式指定：
@@ -169,7 +169,7 @@ ros2 run rqt_image_view rqt_image_view /target_board/debug_image
 | `smoothing_reset_sec` | `0.5` | 丢帧多久后重置平滑 |
 | `publish_debug_image` | `true` | 是否发布调试图 |
 
-远距离（2.5 m 附近）目标板在 1080×1440 图像中外框约 110 px，若现场曝光差、
+远距离（2.5 m 附近）目标板在 1024×1280 图像中外框约 60 px，若现场曝光差、
 图案偏小，可先把 `min_area_fraction` 调低到 `0.0002` 再重试。
 
 ## 6. 离线单帧工具
@@ -183,7 +183,7 @@ ros2 run target_board_pose offline_target_pose \
 ```
 
 输出 `found`、`model`、`rvec`、`tvec`、`distance_m`、`reproj_rms_px` 等字段。
-`--rotate 1` 用于 1440×1080 的原始相机图像。`--no-inner` 可关闭内框参与 PnP。
+`--rotate 1` 用于 1280×1024 的原始相机图像。`--no-inner` 可关闭内框参与 PnP。
 
 ## 7. 验证
 
