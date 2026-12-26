@@ -131,6 +131,20 @@ ros2 launch target_board_pose target_pose.launch.py \
 
 海康和迈德威视的 `camera.yml`/`camera_mindvision.yml` 不能混用。
 
+### 4.2.1 一键启动（推荐现场用）
+
+在仓库根目录已经放了 `run_target_pose.sh`，会自动设置相机节点、标定文件、图像话题和 `image_rotate`：
+
+```bash
+# 海康当前 MV-CA013-21UC
+bash ~/armor_ws/run_target_pose.sh hikvision
+
+# 迈德威视
+bash ~/armor_ws/run_target_pose.sh mindvision
+```
+
+按 `Ctrl-C` 会同时结束相机节点。
+
 ### 4.3 查看结果
 
 ```bash
