@@ -136,7 +136,7 @@ ros2 launch target_board_pose target_pose.launch.py \
 在仓库根目录已经放了 `run_target_pose.sh`，会自动设置相机节点、标定文件、图像话题和 `image_rotate`：
 
 ```bash
-# 海康当前 MV-CA013-21UC
+# 海康：脚本会用 lsusb 自动识别 MV-CA013-21UC / MV-CS016-10UC 并选对应标定
 bash ~/armor_ws/run_target_pose.sh hikvision
 
 # 迈德威视
@@ -144,6 +144,15 @@ bash ~/armor_ws/run_target_pose.sh mindvision
 ```
 
 按 `Ctrl-C` 会同时结束相机节点。
+
+当前两份海康标定：
+
+| 相机型号 | 标定文件 | 分辨率（正立） |
+|:---|:---|:---:|
+| MV-CA013-21UC | `config/camera.yml` | 1024×1280 |
+| MV-CS016-10UC | `config/camera_hikvision_mvcs016.yml` | 1080×1440 |
+
+只接一台海康；两台同时接时脚本会直接提示退出。
 
 ### 4.3 查看结果
 

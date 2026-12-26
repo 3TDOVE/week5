@@ -18,6 +18,22 @@ case "$MODE" in
     IMAGE_TOPIC=/camera/image_raw
     CAMERA_YML=/home/dove/armor_ws/config/camera.yml
     IMAGE_ROTATE=1
+    HIK_USB=$(lsusb 2>/dev/null | grep -i -E 'MV-CA013|MV-CS016' || true)
+    HIK_COUNT=$(printf '%s\n' "$HIK_USB" | grep -c . || true)
+    if [ "${HIK_COUNT:-0}" -gt 1 ]; then
+      echo "检测到多台海康相机（MV-CA013/MV-CS016），请只接一台再运行。"
+      echo "$HIK_USB"
+      exit 1
+    fi
+    if echo "$HIK_USB" | grep -qi 'MV-CS016'; then
+      CAMERA_YML=/home/dove/armor_ws/config/camera_hikvision_mvcs016.yml
+      echo "检测到海康 MV-CS016-10UC，使用 1080x1440 旧标定。"
+    elif echo "$HIK_USB" | grep -qi 'MV-CA013'; then
+      CAMERA_YML=/home/dove/armor_ws/config/camera.yml
+      echo "检测到海康 MV-CA013-21UC，使用 1280x1024 新标定。"
+    else
+      echo "警告：没有从 lsusb 识别到 MV-CA013/MV-CS016，仍按当前 camera.yml 启动。"
+    fi
     ;;
   mindvision|mind)
     CAMERA_TYPE=mindvision
