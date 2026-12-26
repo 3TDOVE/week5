@@ -24,10 +24,12 @@ target_pose_node:
     # 所以实机默认旋转 90° 顺时针。已旋转过的图像填 0。
     image_rotate: 1
 
-    # 目标板实物尺寸（米）。由 target_board/target.png 按 300 dpi 打印得到：
-    # 整页 200x200 mm，外黑框 150 mm，内白框 114 mm。
-    outer_size_m: 0.150
-    inner_size_m: 0.114
+    # 目标板实物尺寸（米）。target_board/target.png 按 300 dpi 设计为：
+    # 外黑框 150 mm、内白框 114 mm。
+    # 但本次实际打印后量到外黑框约 154 mm、内白框约 118 mm，
+    # 因此这里用实测值；重新按 1:1 打印后请改回 0.150/0.114。
+    outer_size_m: 0.154
+    inner_size_m: 0.118
 
     # 外框与内框都检测到时，用 8 个角点一起解 PnP；只在确实需要时关闭。
     use_inner_square: true
