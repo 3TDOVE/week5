@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>target_board_pose</name>
+  <version>0.1.0</version>
+  <description>门槛考核：识别黑白方块目标板，用 PnP 输出相机光学系下的位置与姿态</description>
+  <maintainer email="dove@example.com">dove</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>cv_bridge</depend>
+  <depend>libopencv-dev</depend>
+
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

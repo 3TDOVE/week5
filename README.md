@@ -682,3 +682,55 @@ ros2 run armor_pose_core offline_pose \
 > 说明：§11.3 的标定结果和 §11.7 的四组测距均来自本机真实相机/装甲板，
 > `camera.yml`、`calibration_report.txt`、留出图对照图和四组实测数据均已生成。
 > 提交前请确认源码、`camera.yml`、README 齐全，并排除 `build/`、`install/`、`log/`。
+
+## 12. 门槛考核：实物目标板识别与相机系位姿解算
+
+新增目录：`src/target_board_pose/`（独立 ROS 2 包），目标板图片放在
+`target_board/target.png`，详细说明见
+[src/target_board_pose/README.md](src/target_board_pose/README.md)。
+
+**实现内容**
+
+- 目标板：2362×2362、300 dpi 的 `target.png`，整页 200 mm；实测外黑框
+  150 mm、内白框 114 mm、中心黑圆 48 mm。
+- 检测：Otsu / 兜底阈值 + 轮廓四边形筛选 + 规范正方形图案验证
+  （中心黑圆、暗环、白色环、边缘黑/白环）+ 亚像素角点；
+  外黑框与内白框同时检测到时用 8 个角点解 PnP。
+- 位姿：OpenCV IPPE（`SOLVEPNP_IPPE`）+ LM 精化，物体系 x 向右、y 向下、
+  z 垂直板面向里；输出相机光学系下的位置与四元数，帧率与时间平滑由节点参数配置。
+- 输出：`/target_board/pose`（`geometry_msgs/PoseStamped`）和
+  `/target_board/debug_image`（检测框、角点、重投影 X/Y/Z 轴）。
+- 离线工具 `offline_target_pose` 与合成验证脚本
+  `test/synthetic_validate.py`。
+
+**构建与运行**
+
+```bash
+cd ~/armor_ws
+source /opt/ros/jazzy/setup.bash
+colcon build --symlink-install --packages-select target_board_pose
+source install/setup.bash
+
+# 终端 1：相机（沿用第三讲 camera_publisher）
+# 终端 2：目标板位姿节点（原始相机 1440x1080、标定为 1080x1440 时 rotate=1）
+ros2 launch target_board_pose target_pose.launch.py \
+  camera_yml:=~/armor_ws/config/camera.yml image_rotate:=1
+
+# 终端 3：查看
+ros2 topic echo /target_board/pose
+ros2 run rqt_image_view rqt_image_view /target_board/debug_image
+```
+
+**合成验证结果**（5 种背景 × 3 个距离 × 9 组 ±30° yaw/pitch，共 135 组，
+使用本机 `config/camera.yml` 的 K/D，目标图片与实物尺寸按 300 dpi 计算）
+
+| 指标 | 平均 | 最大 |
+|:---|:---:|:---:|
+| 距离相对误差 | 0.142% | 0.354% |
+| 位置欧氏误差 | 2.6 mm | 8.8 mm |
+| 法线角误差 | 0.41° | 6.05° |
+| 重投影 RMS | 0.23 px | 0.33 px |
+
+135 组全部有效；另加重 7×7 高斯模糊后 135 组仍全部有效，距离最大相对误差
+0.692%。把 roll 也扩展到 ±30°（405 组）后仍全部有效，距离最大相对误差
+0.590%。实机按考核条件（0.8 / 1.5 / 2.5 m、±30°）进行卷尺复核即可。

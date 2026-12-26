@@ -1,0 +1,52 @@
+# 门槛考核目标板位姿节点参数
+#
+# 先启动相机节点（ros2_cam_ws/camera_publisher）发布 camera/image_raw，
+# 再启动本节点：
+#   ros2 run target_board_pose target_pose_node \
+#     --ros-args --params-file <本文件>
+# 或：
+#   ros2 launch target_board_pose target_pose.launch.py
+
+target_pose_node:
+  ros__parameters:
+    # 仓库里已有的相机标定结果。支持 "~" 展开。
+    camera_yml: "~/armor_ws/config/camera.yml"
+
+    # 输入输出话题
+    image_topic: "camera/image_raw"
+    pose_topic: "target_board/pose"
+    debug_image_topic: "target_board/debug_image"
+
+    # 空字符串表示沿用图像 header.frame_id；相机节点默认是 camera_optical_frame。
+    frame_id: ""
+
+    # 相机横装、图像 1440x1080 -> 1080x1440 时填 1；标定文件是 1080x1440，
+    # 所以实机默认旋转 90° 顺时针。已旋转过的图像填 0。
+    image_rotate: 1
+
+    # 目标板实物尺寸（米）。由 target_board/target.png 按 300 dpi 打印得到：
+    # 整页 200x200 mm，外黑框 150 mm，内白框 114 mm。
+    outer_size_m: 0.150
+    inner_size_m: 0.114
+
+    # 外框与内框都检测到时，用 8 个角点一起解 PnP；只在确实需要时关闭。
+    use_inner_square: true
+
+    # 重投影 RMS 超过该值不发布位姿；0 表示不按该条件过滤。
+    max_reproj_rms_px: 3.0
+
+    # 检测器参数（一般不用改；远距离找不到时先减小 min_area_fraction）
+    min_area_fraction: 0.0005
+    min_contrast: 45.0
+    min_white_level: 90.0
+    max_center_level: 130.0
+    refine_corners: true
+
+    # 时间平滑：越大越跟手，越小越稳。只在连续帧之间生效。
+    smoothing_alpha_position: 0.6
+    smoothing_alpha_rotation: 0.4
+    # 丢帧超过该时间后，下一帧直接采用原始解，不做跨帧平滑。
+    smoothing_reset_sec: 0.5
+
+    publish_debug_image: true
+    log_period_sec: 1.0
