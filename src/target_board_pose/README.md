@@ -104,6 +104,33 @@ ros2 run target_board_pose target_pose_node \
 
 已旋转成 1080×1440 的离线图像/视频流请令 `image_rotate:=0`。
 
+**使用迈德威视**：仓库已生成单独标定 `config/camera_mindvision.yml`（1280×1024，
+20 张 9×6 棋盘格，RMS 0.386 px，`image_rotate=0`）。相机节点需显式指定：
+
+```bash
+cd ~/ros2_cam_ws
+source /opt/ros/jazzy/setup.bash
+source install/setup.bash
+ros2 run camera_publisher camera_node --ros-args \
+  -r __node:=camera_mindvision \
+  -p camera_type:=mindvision \
+  -p topic:=/camera/mindvision/image_raw \
+  -p frame_id:=camera_optical_frame
+```
+
+目标板位姿节点：
+
+```bash
+cd ~/armor_ws
+source install/setup.bash
+ros2 launch target_board_pose target_pose.launch.py \
+  camera_yml:=~/armor_ws/config/camera_mindvision.yml \
+  image_topic:=/camera/mindvision/image_raw \
+  image_rotate:=0
+```
+
+海康和迈德威视的 `camera.yml`/`camera_mindvision.yml` 不能混用。
+
 ### 4.3 查看结果
 
 ```bash

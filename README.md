@@ -702,6 +702,9 @@ ros2 run armor_pose_core offline_pose \
   `/target_board/debug_image`（检测框、角点、重投影 X/Y/Z 轴）。
 - 离线工具 `offline_target_pose` 与合成验证脚本
   `test/synthetic_validate.py`。
+- 双相机标定：海康 `config/camera.yml`；迈德威视 `config/camera_mindvision.yml`
+  （1280×1024，20 张 9×6 棋盘格，RMS 0.386 px）。迈德威视运行时用
+  `image_rotate:=0`，图像话题 `/camera/mindvision/image_raw`。
 
 **构建与运行**
 

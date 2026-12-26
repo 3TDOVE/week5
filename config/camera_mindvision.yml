@@ -1,0 +1,106 @@
+%YAML:1.0
+---
+image_width: 1280
+image_height: 1024
+camera_name: armor_camera
+camera_matrix: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [ 1.9918610367127874e+03, 0., 6.1934769280814623e+02, 0.,
+       1.9967117195051628e+03, 4.8460809709821751e+02, 0., 0., 1. ]
+distortion_model: plumb_bob
+distortion_coefficients: !!opencv-matrix
+   rows: 1
+   cols: 5
+   dt: d
+   data: [ -4.5149635146340267e-02, 6.7953345528019271e-01,
+       -1.5692663717785826e-02, 3.5326290695363873e-04,
+       -1.0448284715795657e+00 ]
+board:
+   inner_corners_cols: 9
+   inner_corners_rows: 6
+   square_size_m: 2.5000000000000001e-02
+calibration:
+   num_images: 20
+   num_skipped: 0
+   rms_px: 3.8608344092701485e-01
+   input_rotate: 0
+   fix_k3: 0
+   tilt_deg_min: 8.6279946974013022e+00
+   tilt_deg_max: 2.0969552185515333e+01
+   tilt_deg_mean: 1.3078709754871118e+01
+   distance_m_min: 6.3452992890968452e-01
+   distance_m_max: 9.6764187341125374e-01
+   distance_m_mean: 8.0606154299460298e-01
+   coverage_u_min: 2.9739785194396972e-02
+   coverage_u_max: 9.5281972885131838e-01
+   coverage_v_min: 4.8899430781602859e-02
+   coverage_v_max: 9.0905922651290894e-01
+   images:
+      -
+         file: "calib_001_1798282006_178489791.png"
+         rms_px: 5.3054298896840180e-01
+      -
+         file: "calib_002_1798282011_440269810.png"
+         rms_px: 4.8681501073230549e-01
+      -
+         file: "calib_003_1798282029_911844168.png"
+         rms_px: 3.2033858014321798e-01
+      -
+         file: "calib_004_1798282040_581409708.png"
+         rms_px: 3.1254014799277435e-01
+      -
+         file: "calib_005_1798282050_771049859.png"
+         rms_px: 2.8143721624942886e-01
+      -
+         file: "calib_006_1798282065_802386660.png"
+         rms_px: 4.5934377333790727e-01
+      -
+         file: "calib_007_1798282071_738062039.png"
+         rms_px: 5.3475068942065695e-01
+      -
+         file: "calib_008_1798282078_495154563.png"
+         rms_px: 4.0451519028329685e-01
+      -
+         file: "calib_009_1798282087_708804606.png"
+         rms_px: 5.1586893535663825e-01
+      -
+         file: "calib_010_1798282098_183923255.png"
+         rms_px: 3.9544040444703921e-01
+      -
+         file: "calib_011_1798282107_016705374.png"
+         rms_px: 3.8805991878434193e-01
+      -
+         file: "calib_012_1798282111_833266191.png"
+         rms_px: 3.8900663654983764e-01
+      -
+         file: "calib_013_1798282118_065765124.png"
+         rms_px: 3.4794142785311094e-01
+      -
+         file: "calib_014_1798282122_259451863.png"
+         rms_px: 3.6028167584074416e-01
+      -
+         file: "calib_015_1798282128_369278813.png"
+         rms_px: 2.8575142236746898e-01
+      -
+         file: "calib_016_1798282134_958002842.png"
+         rms_px: 2.7255275980067656e-01
+      -
+         file: "calib_017_1798282138_129811934.png"
+         rms_px: 4.0252169989053516e-01
+      -
+         file: "calib_018_1798282142_700283918.png"
+         rms_px: 2.4537573491459022e-01
+      -
+         file: "calib_019_1798282146_749221166.png"
+         rms_px: 2.4586763824100036e-01
+      -
+         file: "calib_020_1798282150_607916314.png"
+         rms_px: 3.2977029928253698e-01
+holdout:
+   num_images: 0
+   mean_rms_px: 0.
+   max_rms_px: 0.
+   images:
+      []
